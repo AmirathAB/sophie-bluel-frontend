@@ -1,0 +1,696 @@
+/* http://meyerweb.com/eric/tools/css/reset/
+   v2.0 | 20110126
+   License: none (public domain)
+*/
+
+html,
+body,
+div,
+span,
+applet,
+object,
+iframe,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+blockquote,
+pre,
+a,
+abbr,
+acronym,
+address,
+big,
+cite,
+code,
+del,
+dfn,
+em,
+img,
+ins,
+kbd,
+q,
+s,
+samp,
+small,
+strike,
+strong,
+sub,
+sup,
+tt,
+var,
+b,
+u,
+i,
+center,
+dl,
+dt,
+dd,
+ol,
+ul,
+li,
+fieldset,
+form,
+label,
+legend,
+table,
+caption,
+tbody,
+tfoot,
+thead,
+tr,
+th,
+td,
+article,
+aside,
+canvas,
+details,
+embed,
+figure,
+figcaption,
+footer,
+header,
+hgroup,
+menu,
+nav,
+output,
+ruby,
+section,
+summary,
+time,
+mark,
+audio,
+video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 100%;
+  font: inherit;
+  vertical-align: baseline;
+}
+/* HTML5 display-role reset for older browsers */
+article,
+aside,
+details,
+figcaption,
+figure,
+footer,
+header,
+hgroup,
+menu,
+nav,
+section {
+  display: block;
+}
+body {
+  line-height: 1;
+}
+ol,
+ul {
+  list-style: none;
+}
+blockquote,
+q {
+  quotes: none;
+}
+blockquote:before,
+blockquote:after,
+q:before,
+q:after {
+  content: "";
+  content: none;
+}
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+/** end reset css**/
+body {
+  max-width: 1140px;
+  margin: auto;
+  font-family: "Work Sans";
+  font-size: 14px;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 50px 0;
+  flex-wrap: nowrap;
+}
+
+section {
+  margin: 50px 0;
+}
+
+h1 {
+  display: flex;
+  flex-direction: column;
+  font-family: "Syne";
+  font-size: 22px;
+  font-weight: 800;
+  color: #b1663c;
+}
+
+h1 > span {
+  font-family: "Work Sans";
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  margin-top: 8px;
+  display: block;
+}
+
+h2 {
+  font-family: "Syne";
+  font-weight: 700;
+  font-size: 30px;
+  color: #1d6154;
+}
+nav ul {
+  display: flex;
+  align-items: center;
+  list-style-type: none;
+  margin-right: 20px;
+  gap: 25px;
+}
+
+nav li {
+  font-size: 1.2em;
+}
+
+li:hover {
+  color: #b1663c;
+}
+#introduction {
+  display: flex;
+  align-items: center;
+}
+#introduction figure {
+  flex: 1;
+}
+#introduction img {
+  display: block;
+  margin: auto;
+  width: 80%;
+}
+
+#introduction article {
+  flex: 1;
+}
+#introduction h2 {
+  margin-bottom: 1em;
+}
+
+#introduction p {
+  margin-bottom: 0.5em;
+}
+#portfolio h2 {
+  text-align: center;
+  margin-bottom: 1em;
+}
+.gallery {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-column-gap: 20px;
+  grid-row-gap: 20px;
+}
+
+.gallery img {
+  width: 100%;
+}
+#contact {
+  width: 50%;
+  margin: auto;
+}
+#contact > * {
+  text-align: center;
+}
+#contact h2 {
+  margin-bottom: 20px;
+}
+#contact form {
+  text-align: left;
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+}
+
+#contact input {
+  height: 50px;
+  font-size: 1.2em;
+  border: none;
+  box-shadow: 0px 4px 14px rgba(0, 0, 0, 0.09);
+}
+#contact label {
+  margin: 2em 0 1em 0;
+}
+#contact textarea {
+  border: none;
+  box-shadow: 0px 4px 14px rgba(0, 0, 0, 0.09);
+}
+
+input[type="submit"] {
+  font-family: "Syne";
+  font-weight: 700;
+  color: white;
+  background-color: #1d6154;
+  margin: 2em auto;
+  width: 180px;
+  text-align: center;
+  border-radius: 60px;
+}
+
+footer nav ul {
+  display: flex;
+  justify-content: flex-end;
+  list-style: none;
+  margin: 0;
+}
+footer nav ul li {
+  font-size: 0.9em;
+  color: #000000;
+}
+/* === Styles pour les filtres dynamiques === */
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 30px;
+  font-family: "Syne", sans-serif;
+}
+
+.filter-btn {
+  padding: 8px 20px;
+  border: 1px solid #1d6154;
+  background-color: white;
+  color: #1d6154;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: all 0.3s ease;
+}
+
+/* Bouton actif */
+.filter-btn.active {
+  background-color: #1d6154;
+  color: white;
+  border: 1px solid #1d6154;
+}
+
+/* Effet au survol pour tous les boutons */
+.filter-btn:hover {
+  background-color: #1d6154;
+  color: white;
+}
+
+/* === Page de connexion === */
+#login {
+  width: 400px;
+  margin: 80px auto;
+  text-align: center;
+  font-family: "Syne", sans-serif;
+}
+
+#login h2 {
+  color: #1d6154;
+  font-weight: 700;
+  margin-bottom: 30px;
+  font-size: 28px;
+}
+
+#login form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#login input {
+  height: 45px;
+  font-size: 1em;
+  padding: 0 10px;
+  border: 1px solid #ffffff;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.09);
+}
+
+#login button {
+  height: 35px;
+  background-color: #1d6154;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  font-family: "Syne";
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 180px;
+  margin: 0 auto 10px;
+  display: block;
+}
+
+#login button:hover {
+  background-color: #14443f;
+}
+
+#login p a {
+  font-size: 0.9em;
+  color: #000000;
+  text-decoration: underline;
+  font-family: "Syne", sans-serif;
+  margin-top: 15px;
+  display: inline-block;
+}
+
+#login p a:hover {
+  text-decoration: underline;
+  color: #000000;
+}
+
+header nav ul li:nth-child(3) a {
+  color: #000000;
+  text-decoration: none;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  padding: 20px;
+  position: relative;
+}
+
+#login label[for="email"] {
+  margin-left: -350px;
+}
+
+#login label[for="password"] {
+  margin-left: -300px;
+}
+
+#login input#email {
+  margin-bottom: 15px;
+}
+#login input#password {
+  margin-bottom: 25px;
+}
+
+#login input:focus {
+  outline: none;
+}
+#error-message {
+  color: red;
+  font-size: 14px;
+  margin-top: 10px;
+  min-height: 20px; /* évite que la page bouge quand le message apparaît */
+}
+#edit-banner {
+  position: fixed; /* toujours en haut */
+  top: 0;
+  left: 0;
+  width: 100%; /* prend toute la largeur de la fenêtre */
+  background-color: black;
+  color: white;
+  text-align: center;
+  padding: 10px;
+  z-index: 1000; /* pour qu’il reste au-dessus de tout */
+}
+
+#edit-button {
+  display: none; /* caché par défaut */
+  background-color: #ffffff; /* fond blanc */
+  border: none; /* supprime la bordure noire */
+  padding: 5px 10px;
+  font-family: "Work Sans";
+  font-size: 14px;
+  cursor: pointer;
+  display: inline-flex; /* aligne texte + icône */
+  align-items: center;
+  gap: 5px; /* espace entre icône et texte */
+  margin-left: auto; /* pousse le bouton vers la droite */
+}
+
+#edit-button svg.edit-icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* Footer spécifique desktop */
+@media (min-width: 1024px) {
+  footer {
+    position: fixed; /* le place toujours en bas */
+    bottom: 0; /* collé en bas de l'écran */
+    right: 0; /* collé à droite */
+    width: auto; /* largeur auto pour s'adapter au contenu */
+    padding: 20px;
+    display: flex;
+    justify-content: flex-end;
+    box-sizing: border-box;
+    background: transparent; /* si tu veux garder le fond transparent */
+  }
+
+  footer nav ul {
+    margin: 0; /* supprime marge éventuelle */
+    padding: 0;
+  }
+}
+body {
+  max-width: 1140px; /* ta largeur actuelle */
+  margin: 0 auto; /* centre horizontalement le contenu */
+  padding-left: 20px; /* espace à gauche */
+  padding-right: 20px; /* espace à droite */
+  font-family: "Work Sans";
+  font-size: 14px;
+  box-sizing: border-box; /* inclut padding dans le calcul largeur */
+}
+
+/* Modale */
+/* Overlay */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* Boîte modale */
+.modal-content {
+  background: #fff;
+  padding: 30px;
+  max-width: 900px; /* augmenter la largeur */
+  width: 90%;
+  max-height: 80vh; /* hauteur maximale relative à l’écran */
+  overflow-y: auto; /* scroll si trop d’images */
+  border-radius: 8px;
+  position: relative;
+}
+
+/* Titres */
+.modal-content h3 {
+  text-align: center;
+  font-size: 22px;
+  margin-bottom: 30px;
+}
+
+/* Croix */
+#close-modal {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* Flèche retour */
+.back-arrow {
+  position: absolute;
+  left: 25px;
+  top: 25px;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+/* Galerie grille */
+.modal-gallery-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px; /* espace entre images */
+  justify-content: flex-start;
+}
+
+.modal-gallery-items .gallery-item {
+  position: relative;
+  width: 150px;
+  height: 150px;
+}
+/* bouton supprimer avec icône poubelle */
+
+.modal-gallery-items .delete-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: #fff; /* icône blanche */
+}
+
+/* Bouton vert */
+.green-btn {
+  display: block;
+  margin: 0 auto;
+  background: #1d6154;
+  color: white;
+  border: none;
+  padding: 10px 40px;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+/* Upload zone */
+.upload-zone {
+  background: #e8f1f6;
+  padding: 30px;
+  text-align: center;
+  border-radius: 5px;
+  margin-bottom: 20px;
+}
+
+.upload-label {
+  display: block;
+  width: 120px; /* largeur fixe */
+  margin: 0 auto; /* centre horizontalement */
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: #cbd6dc;
+  cursor: pointer;
+  text-align: center;
+}
+
+.upload-zone p {
+  font-size: 12px;
+  color: gray;
+}
+
+/* Form inputs */
+.modal-form input,
+.modal-form select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+}
+.submit-btn {
+  font-family: "Syne", sans-serif; /* Police Syne */
+  font-weight: 700;
+
+  width: 40%; /* plus large */
+  padding: 10px 0; /* moins haut */
+
+  background: #a7a7a7;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+
+  display: block;
+  margin: 20px auto;
+}
+
+.modal-form input,
+.modal-form select {
+  width: 100%;
+  box-sizing: border-box;
+}
+#work-title,
+#work-category {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 4px;
+  box-sizing: border-box;
+
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.08);
+  outline: none;
+  border: none;
+}
+.modal-form label {
+  display: block; /* s'assure que le label prend toute la largeur */
+  margin-bottom: 8px; /* espace entre label et input */
+  font-weight: 500; /* optionnel, pour plus de lisibilité */
+}
+
+.modal-gallery-items .gallery-item {
+  display: inline-block;
+  margin: 10px;
+}
+
+.modal-gallery-items .gallery-item img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.modal-gallery-items .delete-btn {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: #000 !important; /* force le noir */
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#add-photo-btn {
+  font-family: "Syne", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  padding: 12px 30px;
+  border-radius: 30px;
+  border: none;
+  background: #1d6154;
+  color: white;
+  cursor: pointer;
+  display: block;
+  margin: 20px auto; /* centré */
+}
+
+.button-with-separator {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* centre le bouton horizontalement */
+  margin: 20px 0;
+  width: 100%; /* prend toute la largeur du parent */
+}
+
+.button-with-separator::before {
+  content: "";
+  display: block;
+  width: 100%;           /* même largeur que la div parent / galerie */
+  height: 2px;           /* épaisseur du séparateur */
+  background-color: #A7A7A7;
+  margin-top: 50px;      /* espace au-dessus du séparateur */
+  margin-bottom: 20px;   /* espace entre séparateur et bouton */
+}

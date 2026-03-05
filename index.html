@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Sophie Bluel - Architecte d'intérieur</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Work+Sans&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+
+<body>
+
+  <!-- Bandeau mode édition (caché par défaut, affiché si admin connecté) -->
+  <div id="edit-banner" style="display: none;">
+    <p>
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"
+        style="margin-right: 8px;">
+        <path d="M15.502 1.94a.5.5 0 0 1 0 .706l-1.439 1.439-2.121-2.121L13.38.525a.5.5 0 0 1 .706 0l1.416 1.415zM1 13.5V16h2.5l9.358-9.358-2.121-2.121L1 13.5z" />
+      </svg>
+      Mode édition
+    </p>
+  </div>
+
+  <header>
+    <h1>Sophie Bluel <span>Architecte d'intérieur</span></h1>
+    <nav>
+      <ul>
+        <li>projets</li>
+        <li>contact</li>
+        <!-- login devient "logout" en JS si l'admin est connecté -->
+        <li><a href="login.html" id="login-link">login</a></li>
+        <li><img src="./assets/icons/instagram.png" alt="Instagram"></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <section id="introduction">
+      <figure>
+        <img src="./assets/images/sophie-bluel.png" alt="">
+      </figure>
+      <article>
+        <h2>Designer d'espace</h2>
+        <p>Je raconte votre histoire...</p>
+        <p>Chaque projet sera étudié...</p>
+        <p>En cas de besoin...</p>
+      </article>
+    </section>
+
+    <section id="portfolio">
+      <h2>
+        Mes Projets
+        <!-- Bouton modifier (caché par défaut, visible si admin connecté) -->
+        <button id="edit-button" style="display: none;">
+          <svg class="edit-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+            viewBox="0 0 16 16">
+            <path d="M15.502 1.94a.5.5 0 0 1 0 .706l-1.439 1.439-2.121-2.121L13.38.525a.5.5 0 0 1 .706 0l1.416 1.415zM1 13.5V16h2.5l9.358-9.358-2.121-2.121L1 13.5z" />
+          </svg>
+          modifier
+        </button>
+      </h2>
+
+      <!-- Les boutons de filtre sont injectés ici dynamiquement par le JS (displayFilters) -->
+      <!-- La div .filters statique est volontairement vide -->
+
+      <!-- La galerie est remplie dynamiquement par le JS (displayWorks) -->
+      <div class="gallery"></div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Vous avez un projet ? Discutons-en !</p>
+      <form action="#" method="post">
+        <label for="name">Nom</label>
+        <input type="text" name="name" id="name">
+
+        <label for="email">Email</label>
+        <input type="email" name="email" id="email">
+
+        <label for="message">Message</label>
+        <textarea name="message" id="message" cols="30" rows="10"></textarea>
+
+        <input type="submit" value="Envoyer">
+      </form>
+    </section>
+
+  </main>
+
+  <footer>
+    <nav>
+      <ul>
+        <li>Mentions Légales</li>
+      </ul>
+    </nav>
+  </footer>
+
+  <!-- ===== MODALE DE GESTION DES TRAVAUX ===== -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+
+      <!-- Croix pour fermer la modale -->
+      <span id="close-modal">&times;</span>
+
+      <!-- VUE 1 : Galerie des travaux existants -->
+      <div class="modal-gallery">
+        <h3>Galerie photo</h3>
+
+        <!-- Les travaux sont injectés ici dynamiquement (displayWorksInModal) -->
+        <div class="modal-gallery-items"></div>
+
+        <div class="button-with-separator">
+          <!-- Bouton pour passer au formulaire d'ajout -->
+          <button id="add-photo-btn" class="green-btn">Ajouter une photo</button>
+        </div>
+      </div>
+
+      <!-- VUE 2 : Formulaire d'ajout d'un nouveau projet -->
+      <div class="modal-form">
+        <!-- Flèche retour vers la galerie -->
+        <span id="back-btn" class="back-arrow">←</span>
+        <h3>Ajout photo</h3>
+
+        <form id="add-work-form">
+
+          <div class="upload-zone">
+            <!-- Prévisualisation de l'image choisie (cachée par défaut) -->
+            <img id="preview-image" style="display: none; max-height: 120px;" alt="preview">
+
+            <!-- Label cliquable qui déclenche l'input file caché -->
+            <label for="work-image" class="upload-label">+ Ajouter photo</label>
+            <input type="file" id="work-image" name="image" accept="image/*" hidden>
+
+            <p>jpg, png : 4mo max</p>
+          </div>
+
+          <!-- Message d'erreur affiché par validateForm() -->
+          <p id="error-message" style="color: red; display: none;"></p>
+
+          <label for="work-title">Titre</label>
+          <input type="text" id="work-title" name="title">
+
+          <label for="work-category">Catégorie</label>
+          <!-- Options injectées dynamiquement par loadCategoriesInForm() -->
+          <select id="work-category" name="category"></select>
+
+          <div class="button-with-separator"></div>
+
+          <button type="submit" class="submit-btn">Valider</button>
+
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Un seul fichier JS qui contient tout -->
+  <script src="js/main.js" defer></script>
+
+</body>
+
+</html>
